@@ -1,14 +1,14 @@
 ---
 title: Host system summary
 topic: system-summary
-last_verified: 2026-11-16
+last_verified: 2026-12-09
 status: reference
 ---
 
 # Current System Summary
 
-<!-- snapshot: 2026-11-16 -->
-**Snapshot:** 2026-11-16, Asia/Kathmandu (re-snapshot after the November workstation trim; the previous full audit was 2026-10-28)  
+<!-- snapshot: 2026-12-09 -->
+**Snapshot:** 2026-12-09, Asia/Kathmandu (re-snapshot after the November workstation trim; the previous full audit was 2026-10-28)  
 **Host:** CachyOS x86-64, user `kneeraazon`  
 **Purpose:** inventory of the primary workstation as it was on the snapshot date. The ordered procedure to reproduce it lives in [`fresh-setup.md`](fresh-setup.md), [`01-system/cachyos/dev-stack.md`](01-system/cachyos/dev-stack.md) and [`docs/modernization/HANDOFF.md`](docs/modernization/HANDOFF.md).
 
@@ -83,7 +83,7 @@ Only the primary `linux-cachyos` kernel package remains installed. The running k
 | Mail links | Mailspring |
 | Login shell | `/usr/bin/zsh` |
 
-These defaults live in `~/.config/mimeapps.list`, which is tracked as a seed in [`manifest.conf`](manifest.conf). Brave and Zen are installed as additional browsers. Vim and Neovim are installed. The editors are Neovim, Vim, Sublime Text, Zed, GNOME Text Editor (a hard dependency of `cachyos-hypr-noctalia`) and the Antigravity IDE. The desktop applications are Obsidian, Slack, Discord, Signal, Zoom, Mailspring, Spotify, Stremio, VLC, mpv, LibreOffice, Deluge, Upwork, Claude Desktop, Antigravity and ZapZap. Everything removed from the first snapshot is listed in [`workstation-changes.md`](01-system/cachyos/workstation-changes.md).
+These defaults live in `~/.config/mimeapps.list`, which is tracked as a seed in [`manifest.conf`](manifest.conf). Brave and Zen are installed as additional browsers. Vim and Neovim are installed. The editors are Neovim, Vim, Sublime Text, Zed, GNOME Text Editor (a hard dependency of `cachyos-hypr-noctalia`) and the Antigravity IDE. The desktop applications are Obsidian, Slack, Discord, Signal, Zoom, Mailspring, Spotify, Stremio, VLC, mpv, LibreOffice, Deluge, Claude Desktop, Antigravity and ZapZap. Everything removed from the first snapshot is listed in [`workstation-changes.md`](01-system/cachyos/workstation-changes.md).
 
 ### Current session environment refresh
 
@@ -121,7 +121,7 @@ The account is in the `openrazer` supplementary group (`id` includes `953(openra
 
 ### Development, cloud, and data tools
 
-Installed tools include PostgreSQL 18 with pgvector, SQLite, Docker/Compose/Buildx, Kubernetes (`kubectl`, minikube, Helm, k9s) and OpenTofu. Stremio's native Linux client is installed from the official Stremio Linux shell project. Removed since the first snapshot: Google Cloud CLI (2026-10-27), then MariaDB, MongoDB, Valkey, AWS CLI, Azure CLI, Terraform, Pulumi, Ansible, GitLab Runner, `act` and Nginx (2026-11-11 and 2026-11-12). Cloud accounts and credentials are not configured in the dotfiles.
+Installed tools include PostgreSQL 18 with pgvector, SQLite, Docker/Compose/Buildx, Kubernetes (`kubectl`, minikube, Helm, k9s) and OpenTofu. Stremio is the AUR Qt client (`stremio` 4.4.183). Removed since the first snapshot: Google Cloud CLI (2026-10-27), then MariaDB, MongoDB, Valkey, AWS CLI, Azure CLI, Terraform, Pulumi, Ansible, GitLab Runner, `act` and Nginx (2026-11-11 and 2026-11-12), and the Upwork desktop app (2026-12-09). Cloud accounts and credentials are not configured in the dotfiles.
 
 ## Databases and local service endpoints
 
@@ -161,8 +161,8 @@ Other notable active services include NetworkManager, systemd-resolved, systemd-
 - Checkout: `~/dotfiles`, remote `https://github.com/karkinirajan/dotfiles.git`.
 - Root README install instructions cover the desktop, system, font, CLI, and focus manifests. `01-system/cachyos/dev-stack.md` documents the optional developer profile; `05-ai/ollama/README.md` documents the AMD-specific Ollama configuration.
 - The desktop manifest reflects the active greetd/Noctalia greeter and the installed desktop applications. The system manifest records UFW, power management and snapshot packages.
-- The MariaDB loopback configuration `01-system/cachyos/mariadb-local.cnf` is kept as reference only (MariaDB is removed); the reproducible bundled-runtime Upwork package is `01-system/cachyos/aur/upwork/PKGBUILD`.
-- At the 2026-11-16 snapshot, pacman listed 1,383 installed packages: 280 explicitly installed and 27 foreign packages not found in enabled sync repositories (1,730, 324 and 30 on 2026-10-28). The complete explicit and foreign package/version snapshots are below.
+- The MariaDB loopback configuration `01-system/cachyos/mariadb-local.cnf` is kept as reference only (MariaDB is removed).
+- At the 2026-12-09 snapshot, pacman listed 1,440 installed packages: 292 explicitly installed and 30 foreign packages not found in enabled sync repositories (1,730, 324 and 30 on 2026-10-28). The complete explicit and foreign package/version snapshots are below.
 
 ## Fresh setup order
 
@@ -172,7 +172,7 @@ The ordered, unattended procedure for rebuilding this workstation lives in [`doc
 |---|---|
 | 1. Inspect the target, install the CachyOS baseline, refresh mirrors | [`fresh-setup.md`](fresh-setup.md), [chapter 01](01-system/cachyos/setup/01-system-foundation.md) |
 | 2. Install the desktop, system, font, CLI and focus package lists | [chapter 22](01-system/cachyos/setup/22-baseline-packages.md), root [`README.md`](README.md#install) |
-| 3. Install the developer and application profile (Upwork from the tracked PKGBUILD) | [`dev-stack.md`](01-system/cachyos/dev-stack.md) section 1 |
+| 3. Install the developer and application profile | [`dev-stack.md`](01-system/cachyos/dev-stack.md) section 1 |
 | 4. Apply the dotfiles (`./install.sh`) and refresh the session environment | root [`README.md`](README.md#install) |
 | 5. Initialize local databases (PostgreSQL 18 needs the `initdb` auth flags) | [`dev-stack.md`](01-system/cachyos/dev-stack.md) section 3, [chapter 06](01-system/cachyos/setup/06-databases.md) |
 | 6. Enable rootless Docker | [`dev-stack.md`](01-system/cachyos/dev-stack.md) section 4, [chapter 08](01-system/cachyos/setup/08-docker-kubernetes.md) |
@@ -191,9 +191,9 @@ The ordered, unattended procedure for rebuilding this workstation lives in [`doc
 
 ## Complete explicit package snapshot
 
-The files below are the sorted live `pacman -Qe` output captured on 2026-11-16 (explicitly installed names and versions; dependencies omitted) and the `pacman -Qm` output (packages not present in enabled sync repositories).
+The files below are the sorted live `pacman -Qe` output captured on 2026-12-09 (explicitly installed names and versions; dependencies omitted) and the `pacman -Qm` output (packages not present in enabled sync repositories).
 
-Package snapshots (captured 2026-11-16):
+Package snapshots (captured 2026-12-09):
 
 - [`01-system/cachyos/host-snapshot/pacman-explicit.txt`](01-system/cachyos/host-snapshot/pacman-explicit.txt): `pacman -Qe`, name and version, sorted.
 - [`01-system/cachyos/host-snapshot/pacman-foreign.txt`](01-system/cachyos/host-snapshot/pacman-foreign.txt): `pacman -Qm`, packages not in an enabled sync repository.

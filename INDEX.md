@@ -8,7 +8,7 @@ Every chapter in reading order. Regenerate with `python3 tools/gen_index.py`.
 |---|---|---|---|
 | [Developer stack on CachyOS](01-system/cachyos/dev-stack.md) | `01-system/cachyos/dev-stack.md` | 2026-11-16 | current |
 | [Dual boot with Secure Boot (CachyOS, Windows 11, Limine)](01-system/cachyos/dual-secure-boot.md) | `01-system/cachyos/dual-secure-boot.md` | 2026-11-01 | current |
-| [Host package snapshot](01-system/cachyos/host-snapshot/README.md) | `01-system/cachyos/host-snapshot/README.md` | 2026-11-16 | reference |
+| [Host package snapshot](01-system/cachyos/host-snapshot/README.md) | `01-system/cachyos/host-snapshot/README.md` | 2026-12-09 | reference |
 | [CachyOS setup guide (moved)](01-system/cachyos/setup.md) | `01-system/cachyos/setup.md` | 2026-10-29 | archived |
 | [01 System Foundation and Optimization](01-system/cachyos/setup/01-system-foundation.md) | `01-system/cachyos/setup/01-system-foundation.md` | 2026-10-29 | current |
 | [02 AMD GPU Drivers and ROCm](01-system/cachyos/setup/02-amd-gpu-rocm.md) | `01-system/cachyos/setup/02-amd-gpu-rocm.md` | 2026-10-29 | current |
@@ -35,7 +35,7 @@ Every chapter in reading order. Regenerate with `python3 tools/gen_index.py`.
 | [23 Zsh Configuration](01-system/cachyos/setup/23-zsh-configuration.md) | `01-system/cachyos/setup/23-zsh-configuration.md` | 2026-10-29 | current |
 | [24 AI/ML Project Quickstart](01-system/cachyos/setup/24-ai-ml-quickstart.md) | `01-system/cachyos/setup/24-ai-ml-quickstart.md` | 2026-10-29 | current |
 | [25 Quick Reference and Services](01-system/cachyos/setup/25-quick-reference.md) | `01-system/cachyos/setup/25-quick-reference.md` | 2026-10-29 | current |
-| [Workstation changes, November 2026](01-system/cachyos/workstation-changes.md) | `01-system/cachyos/workstation-changes.md` | 2026-11-16 | current |
+| [Workstation changes, November 2026](01-system/cachyos/workstation-changes.md) | `01-system/cachyos/workstation-changes.md` | 2026-12-09 | current |
 | [Part 02 Desktop](02-desktop/README.md) | `02-desktop/README.md` | 2026-10-29 | current |
 | [Font rendering](02-desktop/fonts/README.md) | `02-desktop/fonts/README.md` | 2026-10-29 | current |
 | [KDE and Plasma removal log](02-desktop/hyprland/KDE-REMOVAL.md) | `02-desktop/hyprland/KDE-REMOVAL.md` | 2026-10-29 | archived |
@@ -47,8 +47,35 @@ Every chapter in reading order. Regenerate with `python3 tools/gen_index.py`.
 | [Starship prompt](03-terminal/starship/README.md) | `03-terminal/starship/README.md` | 2026-10-29 | current |
 | [Zsh](03-terminal/zsh/README.md) | `03-terminal/zsh/README.md` | 2026-10-29 | current |
 | [Zed](04-editors/zed/README.md) | `04-editors/zed/README.md` | 2026-10-29 | current |
+| [AI agents and model routing (Claude Code, Codex, Gemini, Hermes, OpenClaw, OpenRouter)](05-ai/agents/README.md) | `05-ai/agents/README.md` | 2026-12-21 | current |
 | [Building a production-grade Claude Code agent](05-ai/claude-code/agent-dev.md) | `05-ai/claude-code/agent-dev.md` | 2026-11-13 | current |
+| [Local models (llama.cpp, llmfit, ComfyUI)](05-ai/local-models/README.md) | `05-ai/local-models/README.md` | 2026-12-09 | current |
 | [Ollama on the RX 6700 XT](05-ai/ollama/README.md) | `05-ai/ollama/README.md` | 2026-10-29 | current |
-| [Installed apps and utilities](apps-and-utils.md) | `apps-and-utils.md` | 2026-11-16 | current |
-| [Host system summary](system-summary.md) | `system-summary.md` | 2026-11-16 | reference |
+| [Architecture of the agent stack](agentic-ai-local-dev-setup/01-foundations/01-architecture.md) | `agentic-ai-local-dev-setup/01-foundations/01-architecture.md` | 2026-12-21 | current |
+| [Providers and accounts](agentic-ai-local-dev-setup/01-foundations/02-providers-and-accounts.md) | `agentic-ai-local-dev-setup/01-foundations/02-providers-and-accounts.md` | 2026-12-21 | current |
+| [Claude Code](agentic-ai-local-dev-setup/02-agents/01-claude-code.md) | `agentic-ai-local-dev-setup/02-agents/01-claude-code.md` | 2026-12-21 | current |
+| [Codex](agentic-ai-local-dev-setup/02-agents/02-codex.md) | `agentic-ai-local-dev-setup/02-agents/02-codex.md` | 2026-12-21 | current |
+| [Antigravity CLI (agy) and Gemini](agentic-ai-local-dev-setup/02-agents/03-antigravity-agy.md) | `agentic-ai-local-dev-setup/02-agents/03-antigravity-agy.md` | 2026-12-21 | current |
+| [Hermes Agent and OpenClaw](agentic-ai-local-dev-setup/02-agents/04-hermes-and-openclaw.md) | `agentic-ai-local-dev-setup/02-agents/04-hermes-and-openclaw.md` | 2026-12-21 | current |
+| [OpenRouter](agentic-ai-local-dev-setup/03-models/01-openrouter.md) | `agentic-ai-local-dev-setup/03-models/01-openrouter.md` | 2026-12-21 | current |
+| [Local models](agentic-ai-local-dev-setup/03-models/02-local-models.md) | `agentic-ai-local-dev-setup/03-models/02-local-models.md` | 2026-12-21 | current |
+| [The ai router](agentic-ai-local-dev-setup/04-orchestration/01-ai-router.md) | `agentic-ai-local-dev-setup/04-orchestration/01-ai-router.md` | 2026-12-22 | current |
+| [Skills](agentic-ai-local-dev-setup/04-orchestration/02-skills.md) | `agentic-ai-local-dev-setup/04-orchestration/02-skills.md` | 2026-12-21 | current |
+| [MCP servers](agentic-ai-local-dev-setup/04-orchestration/03-mcp-servers.md) | `agentic-ai-local-dev-setup/04-orchestration/03-mcp-servers.md` | 2026-12-21 | current |
+| [Token-efficient multi-agent workflow](agentic-ai-local-dev-setup/04-orchestration/04-token-efficient-workflow.md) | `agentic-ai-local-dev-setup/04-orchestration/04-token-efficient-workflow.md` | 2026-12-22 | current |
+| [Variables, files, services and ports](agentic-ai-local-dev-setup/05-reference/01-variables-and-files.md) | `agentic-ai-local-dev-setup/05-reference/01-variables-and-files.md` | 2026-12-21 | current |
+| [Terminal commands](agentic-ai-local-dev-setup/05-reference/02-terminal-commands.md) | `agentic-ai-local-dev-setup/05-reference/02-terminal-commands.md` | 2026-12-21 | current |
+| [Setup from scratch](agentic-ai-local-dev-setup/06-operations/01-setup-from-scratch.md) | `agentic-ai-local-dev-setup/06-operations/01-setup-from-scratch.md` | 2026-12-21 | current |
+| [Update and maintain](agentic-ai-local-dev-setup/06-operations/02-update-and-maintain.md) | `agentic-ai-local-dev-setup/06-operations/02-update-and-maintain.md` | 2026-12-21 | current |
+| [Security](agentic-ai-local-dev-setup/06-operations/03-security.md) | `agentic-ai-local-dev-setup/06-operations/03-security.md` | 2026-12-21 | current |
+| [Troubleshooting](agentic-ai-local-dev-setup/06-operations/04-troubleshooting.md) | `agentic-ai-local-dev-setup/06-operations/04-troubleshooting.md` | 2026-12-21 | current |
+| [Agentic AI local dev setup (hub)](agentic-ai-local-dev-setup/README.md) | `agentic-ai-local-dev-setup/README.md` | 2026-12-21 | current |
+| [Inventory - Claude Code plugins, subagents, commands](agentic-ai-local-dev-setup/inventory/claude-plugins-agents.md) | `agentic-ai-local-dev-setup/inventory/claude-plugins-agents.md` | 2026-12-22 | reference |
+| [Inventory - sanitized configs](agentic-ai-local-dev-setup/inventory/configs.md) | `agentic-ai-local-dev-setup/inventory/configs.md` | 2026-12-22 | reference |
+| [Inventory - local models](agentic-ai-local-dev-setup/inventory/local-models.md) | `agentic-ai-local-dev-setup/inventory/local-models.md` | 2026-12-22 | reference |
+| [Inventory - MCP servers](agentic-ai-local-dev-setup/inventory/mcp-servers.md) | `agentic-ai-local-dev-setup/inventory/mcp-servers.md` | 2026-12-22 | reference |
+| [Inventory - skills](agentic-ai-local-dev-setup/inventory/skills.md) | `agentic-ai-local-dev-setup/inventory/skills.md` | 2026-12-22 | reference |
+| [Inventory - programs and versions](agentic-ai-local-dev-setup/inventory/tools.md) | `agentic-ai-local-dev-setup/inventory/tools.md` | 2026-12-22 | reference |
+| [Installed apps and utilities](apps-and-utils.md) | `apps-and-utils.md` | 2026-12-09 | current |
+| [Host system summary](system-summary.md) | `system-summary.md` | 2026-12-09 | reference |
 | [Repo tooling](tools/README.md) | `tools/README.md` | 2026-11-12 | current |

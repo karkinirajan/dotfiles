@@ -22,7 +22,7 @@ own README. Start at Part 00 and go in order, or jump to the part you need.
 | Languages | Python <!-- v:python -->3.14.10<!-- /v --> with uv <!-- v:uv -->0.13.8<!-- /v -->, Node <!-- v:nodejs -->26.13.1<!-- /v -->, Next.js <!-- v:fe-next -->16.4.3<!-- /v --> |
 | Data | PostgreSQL <!-- v:postgresql -->18.7<!-- /v --> with pgvector (demo database in [`06-tools/pgvector-demo/`](06-tools/pgvector-demo/README.md)) |
 | Containers | Rootless Docker <!-- v:docker -->29.9.3<!-- /v -->, Kubernetes tooling |
-| AI | Claude Code <!-- v:claude-code -->2.1.325<!-- /v -->; the Ollama and ROCm stack is documented but not installed |
+| AI | Claude Code <!-- v:claude-code -->2.1.325<!-- /v -->, Codex, Gemini (`agy`), Hermes and OpenClaw behind one `ai` router, mapped in [`agentic-ai-local-dev-setup/`](agentic-ai-local-dev-setup/README.md); the Ollama and ROCm stack is documented but not installed |
 
 ---
 
@@ -35,7 +35,8 @@ own README. Start at Part 00 and go in order, or jump to the part you need.
 | **02** | [`02-desktop/`](02-desktop/README.md) | the graphical session: Hyprland, Noctalia, fonts |
 | **03** | [`03-terminal/`](03-terminal/README.md) | shells, terminal emulators, prompts |
 | **04** | [`04-editors/`](04-editors/README.md) | Zed, Sublime, and the VS Code reference config |
-| **05** | [`05-ai/`](05-ai/README.md) | Claude Code, the Ollama recipe (not installed), and AI resources |
+| **05** | [`05-ai/`](05-ai/README.md) | Claude Code, the agents and router, local models, the Ollama recipe (not installed), and AI resources |
+| **05+** | [`agentic-ai-local-dev-setup/`](agentic-ai-local-dev-setup/README.md) | the hub: every agent, provider, skill, MCP server, variable and command in one book |
 | **06** | [`06-tools/`](06-tools/README.md) | standalone utilities: the focus site-blocker |
 | **07** | [`07-networking/`](07-networking/README.md) | SSH helpers and Nginx configuration |
 | **99** | [Appendix](#99--appendix) | reference material and the links behind it |
@@ -90,7 +91,10 @@ own README. Start at Part 00 and go in order, or jump to the part you need.
 | Chapter | Path |
 |---------|------|
 | Claude Code: global instructions, subagents, skills, settings | [`05-ai/claude-code/`](05-ai/claude-code/README.md) |
+| Agents: the `ai` router over Claude Code, Codex, Gemini and Hermes; OpenClaw; OpenRouter presets | [`05-ai/agents/`](05-ai/agents/README.md) |
+| Local models: llama.cpp wrappers, `llmfit`, ComfyUI | [`05-ai/local-models/`](05-ai/local-models/README.md) |
 | Ollama (recipe only; removed from the machine 2026-11-12): ROCm and Vulkan backends, systemd drop-ins, benchmarks | [`05-ai/ollama/`](05-ai/ollama/README.md) |
+| The whole agent stack as a book: architecture, providers, skills, MCP, variables, commands, setup, security | [`agentic-ai-local-dev-setup/`](agentic-ai-local-dev-setup/README.md) |
 | Reading list and reference projects | [`05-ai/RESOURCES.md`](05-ai/RESOURCES.md) |
 
 ### 06 · Tools: [`06-tools/`](06-tools/README.md)

@@ -230,9 +230,7 @@ versions written in older notes. Hyprland 0.57 and later read only
    [`01-system/cachyos/dev-stack.md`](01-system/cachyos/dev-stack.md) and its
    `packages/developer.txt` list. Keep project frameworks in project-local
    environments, initialize databases before use, and run Docker rootless.
-   The Upwork package is built from the tracked bundled-runtime PKGBUILD; its
-   screenshot time tracking requires a supported Xorg session rather than
-   Wayland. The local AI stack is not part of this profile any more:
+   The local AI stack is not part of this profile any more:
    `01-system/cachyos/packages/ai.txt` is the optional Ollama/ROCm recipe, GPU-
    and disk-intensive, to include only on request. Ask before downloading
    large models. The guide's
@@ -303,6 +301,17 @@ versions written in older notes. Hyprland 0.57 and later read only
    sudo systemctl disable --now sddm.service        # or whichever unit the line above names
    sudo systemctl enable --now greetd.service
    readlink -f /etc/systemd/system/display-manager.service   # expect .../greetd.service
+   ```
+
+   With `shell.greeter_sync.auto_sync` on in Noctalia, every theme, wallpaper or
+   colour change runs `pkexec noctalia-greeter-apply-appearance --sync`, and the
+   policy the greeter ships for it asks for the password each time. Install the
+   tracked rule to skip that prompt for this one action only (the rule is
+   root-owned, so `install.sh` does not link it):
+
+   ```sh
+   sudo install -Dm644 01-system/cachyos/polkit/49-noctalia-greeter-sync.rules \
+     /etc/polkit-1/rules.d/49-noctalia-greeter-sync.rules
    ```
 
 2. Once greetd works, the primary machine removes SDDM (`sudo pacman -Rns sddm`,
@@ -415,12 +424,31 @@ relationship when configuring a new machine.
 
    Then run `topgrade`. It does not stop for confirmation, so read its summary
    for package removals afterwards.
+
+   On the primary machine the owner chose (2026-12-11) to drop the password for
+   the CachyOS Package Installer. `sudo` still asks, so topgrade prompts at its
+   system step: a passwordless pacman rule was dropped on 2026-12-19. The rule
+   below lets anything running as the owner gain root without a password, so
+   install it only when the owner asks:
+
+   ```sh
+   sudo install -Dm644 01-system/cachyos/polkit/49-cachyos-package-installer.rules \
+     /etc/polkit-1/rules.d/49-cachyos-package-installer.rules
+   ```
+
 3. If pnpm falls back to Node because its native executable was skipped, use
    the official `pnpm self-update` flow; do not globally allow every package's
    install scripts to run.
 4. Install and configure applications according to their dedicated README
    files. Do not log into personal accounts or sync private browser, cloud,
    password-manager, IDE, or AI-provider state without the owner present.
+
+5. For the personal agents, follow [`05-ai/agents/README.md`](05-ai/agents/README.md).
+   The owner creates the OpenRouter key (`openrouter-oauth.mjs`) and signs in to
+   Claude Code, Codex and `agy` themselves. Then `openrouter-activate --key-file .env`
+   applies the free preset, and `ai doctor` checks the result. The order, with
+   the commands, is in
+   [`agentic-ai-local-dev-setup/06-operations/01-setup-from-scratch.md`](agentic-ai-local-dev-setup/06-operations/01-setup-from-scratch.md).
 
 ## Phase 8: Final acceptance checklist
 
