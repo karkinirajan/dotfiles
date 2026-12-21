@@ -13,7 +13,7 @@ Generated on 2026-12-22 from this machine. Run `python3 agentic-ai-local-dev-set
 
 | Program | Role | First on PATH | Version | Owner | Other copies |
 |---|---|---|---|---|---|
-| `claude` | Claude Code | `~/.local/bin/claude` | 2.1.353 (Claude Code) | user install | `/usr/bin/claude` |
+| `claude` | Claude Code | `~/.local/bin/claude` | 2.1.354 (Claude Code) | user install | `/usr/bin/claude` |
 | `codex` | Codex | `~/.local/bin/codex` | codex-cli 0.179.0 | user install | `/usr/lib/openai-codex/bin/codex` |
 | `agy` | Antigravity CLI (Gemini) | `~/.local/bin/agy` | 1.6.1 | user install | `/usr/bin/agy` |
 | `hermes` | Hermes Agent | `~/.local/bin/hermes` | Hermes Agent v1.0.8 (2026.9.24) · stable · local a6a705983d77 | user install | `/usr/bin/hermes` |

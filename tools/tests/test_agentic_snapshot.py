@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -101,6 +102,26 @@ def test_synced_skill_rows_hide_account_ids_and_do_not_link(snap):
     assert FAKE_UUID not in table
     assert "`synced/demo`" in table
     assert "](" not in table
+
+
+def test_skill_rows_link_only_to_files_git_keeps(snap, tmp_path: Path, monkeypatch):
+    """An ignored skill exists on this machine only, so a link to it breaks in a fresh checkout."""
+    for name in [k for k in os.environ if k.startswith("GIT_")]:
+        monkeypatch.delenv(name)  # a run from a git hook must not point git at the real repository
+    repo = tmp_path.resolve()
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    (repo / ".gitignore").write_text("skills/local-only\n")
+    rows = []
+    for name in ("kept", "local-only"):
+        skill = repo / "skills" / name / "SKILL.md"
+        skill.parent.mkdir(parents=True)
+        skill.write_text(f"---\nname: {name}\n---\n")
+        rows.append({"name": name, "description": "d", "where": name, "path": str(skill)})
+    monkeypatch.setattr(snap, "REPO", repo)
+    table = snap.skills_table(rows, repo)
+    assert "](skills/kept/SKILL.md)" in table
+    assert "`local-only`" in table
+    assert "skills/local-only" not in table
 
 
 def test_table_cells_are_single_line_without_pipes_or_dashes(snap):

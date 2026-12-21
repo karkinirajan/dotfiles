@@ -217,6 +217,21 @@ def public_folder(where: str) -> str:
     return "/".join(p for p in Path(where).parts if not re.match(r"[0-9a-f]{8}-[0-9a-f]{4}-", p)) or "."
 
 
+def git_ignores(path: Path) -> bool:
+    """True when the repository's .gitignore covers path.
+
+    Such a file is on this machine only, so a page that links to it passes here and breaks in a fresh checkout.
+    Outside a repository, or without git, nothing counts as ignored.
+    """
+    try:
+        done = subprocess.run(
+            ["git", "check-ignore", "-q", "--", str(path)], cwd=REPO, capture_output=True, check=False
+        )
+    except OSError:
+        return False
+    return done.returncode == 0
+
+
 def skills_table(skills: list[dict[str, str]], link_base: Path | None = None) -> str:
     if not skills:
         return "None found.\n"
@@ -224,9 +239,9 @@ def skills_table(skills: list[dict[str, str]], link_base: Path | None = None) ->
     for s in skills:
         where = public_folder(s["where"])
         folder = f"`{cell(where, 80)}`"
-        inside_repo = Path(s["path"]).resolve().is_relative_to(REPO)
-        if link_base and inside_repo and not where.startswith("synced"):  # synced/ is git-ignored
-            target = os.path.relpath(Path(s["path"]).resolve(), link_base)
+        skill_file = Path(s["path"]).resolve()
+        if link_base and skill_file.is_relative_to(REPO) and not git_ignores(skill_file):
+            target = os.path.relpath(skill_file, link_base)
             folder = f"[`{cell(where, 70)}`]({target})"
         rows.append(f"| `{cell(s['name'], 60)}` | {cell(s['description'])} | {folder} |")
     return "\n".join(rows) + "\n"

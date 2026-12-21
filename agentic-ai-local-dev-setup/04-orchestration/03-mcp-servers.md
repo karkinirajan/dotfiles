@@ -19,7 +19,7 @@ An MCP server gives an agent tools: mail, a browser, documentation lookup, a clo
 | `agy` | `~/.gemini/config/mcp_config.json` | `notebooks`, `visualization`, `data-agent-kit` (Antigravity IDE Data Cloud extension), `playwright`, `chrome-devtools`, `context7` |
 | Hermes | `mcp_servers` in `~/.hermes/config.yaml` | `mailspring-mcp`, `mailspring` (both `http://127.0.0.1:2587`), `cloudflare`, `vercel` |
 | OpenClaw | `openclaw.json` | None set in the seed |
-| This repository | [`.mcp.json`](../../.mcp.json) | Empty |
+| This repository | `.mcp.json` at the repository root (git-ignored, so it exists on this machine only) | Empty |
 
 Claude Code's own list is the one to check in a session with `/mcp`. The GitHub plugin's server was switched off on 2026-12-21.
 
