@@ -36,12 +36,6 @@ if ((${#aur_packages[@]})); then
 fi
 ```
 
-Install Upwork from its bundled-runtime recipe ([`aur/upwork/`](aur/upwork/README.md)). This is an owner step and is skipped in unattended runs: the vendor CDN refuses scripted downloads, so the `.deb` must be downloaded in a browser first. The command refuses to run without it:
-
-```sh
-( cd 01-system/cachyos/aur/upwork && ls upwork_*_amd64.deb >/dev/null && makepkg -si )
-```
-
 ## 2. Language toolchains
 
 - **Python:** system Python <!-- v:python -->3.14.10<!-- /v --> stays under pacman (PEP 668 blocks global `pip`). `uv` <!-- v:uv -->0.13.8<!-- /v --> provides other interpreters (`uv python install 3.12 3.13`) and isolated tools; start projects with `uv init --python 3.14` (or 3.12) and `uv add`. See [chapter 03](setup/03-python-uv.md).
@@ -140,9 +134,7 @@ CachyOS already provides active zstd zram swap (about 31 GiB). Inspect `zramctl`
 
 ## 6. Desktop defaults and optional applications
 
-Google Chrome is the XDG browser default, Sublime Text opens text and source files from the file manager and browser while Neovim stays `$EDITOR` and `$VISUAL`, and Swash opens images; the shell config, UWSM environment file and systemd user environment all use `BROWSER=google-chrome-stable`. The optional applications on the machine (Upwork, Sublime Text, Zed, Obsidian, Slack, Signal, Discord, Mailspring, Zoom, Spotify, Stremio and the media and office applications) are covered in chapters 12 and 15 to 21 and recorded in the host snapshot. Chapters for software that was since removed (VS Code, PyCharm, DBeaver, MongoDB Compass, Firefox, Anytype, Logseq, Todoist, Telegram and Thunderbird) keep their steps for reinstalling.
-
-Upwork's time tracker and screenshot capture are not supported in Wayland sessions according to [Upwork's Linux guide](https://support.upwork.com/hc/en-us/articles/211064108-How-to-troubleshoot-our-desktop-app-Linux); the app launches under Hyprland but hourly tracking needs a supported Xorg session.
+Google Chrome is the XDG browser default, Sublime Text opens text and source files from the file manager and browser while Neovim stays `$EDITOR` and `$VISUAL`, and Swash opens images; the shell config, UWSM environment file and systemd user environment all use `BROWSER=google-chrome-stable`. The optional applications on the machine (Sublime Text, Zed, Obsidian, Slack, Signal, Discord, Mailspring, Zoom, Spotify, Stremio and the media and office applications) are covered in chapters 12 and 15 to 21 and recorded in the host snapshot. Chapters for software that was since removed (VS Code, PyCharm, DBeaver, MongoDB Compass, Firefox, Anytype, Logseq, Todoist, Telegram and Thunderbird) keep their steps for reinstalling.
 
 The exact enabled and disabled service state and package versions are in [`system-summary.md`](../../system-summary.md); the unattended order of operations for a fresh machine is in [`docs/modernization/HANDOFF.md`](../../docs/modernization/HANDOFF.md).
 

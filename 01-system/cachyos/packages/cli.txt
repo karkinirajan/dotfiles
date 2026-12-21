@@ -32,6 +32,7 @@ topgrade-bin (AUR)
 unzip
 uv
 wget
+yt-dlp
 zoxide
 zsh
 7zip

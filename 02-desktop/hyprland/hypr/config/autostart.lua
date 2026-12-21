@@ -1,7 +1,9 @@
 -- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 -- ┃                      Autostart (Lua)                        ┃
 -- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
--- Lua port of autostart.conf: session infrastructure only, no user apps.
+-- Lua port of autostart.conf: session infrastructure only, no user apps. The
+-- session comes up on an empty workspace; the one app that starts at login is
+-- Mailspring, tray-only, through ~/.config/autostart/Mailspring.desktop.
 -- `dbus-update-activation-environment` is not ported: Hyprland exports the
 -- environment itself and uwsm does it under systemd. Why each line exists
 -- (and why noctalia-watchdog.sh must not be a systemd unit) is written up in

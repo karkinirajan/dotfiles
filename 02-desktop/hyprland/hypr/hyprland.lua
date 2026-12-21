@@ -10,3 +10,6 @@ require("config.autostart")
 require("config.keybinds")
 require("config.rules")
 require("config.plugins")
+
+-- For Noctalia Color templates
+require("noctalia").apply_theme()

@@ -1,0 +1,25 @@
+// Install as /etc/polkit-1/rules.d/49-cachyos-package-installer.rules (root-owned, mode 644).
+//
+// The CachyOS Package Installer (cachyos-pi 2.0.2) runs its root helper through pkexec,
+// with one polkit action per verb, each auth_admin_keep, so installing, removing or
+// updating asked for the account password. install-built is the action paru uses from
+// inside the app to install AUR packages it built.
+//
+// This rule answers YES for those five actions only, and only for a wheel member in their
+// own active local session. That is root access without a password for anything
+// running in the session, including the agents in 05-ai/agents, because the helper
+// installs any package. Every other polkit action still asks. Delete the file to
+// undo it.
+polkit.addRule(function(action, subject) {
+    var packageInstallerActions = [
+        "org.cachyos.cachyos-pi.install",
+        "org.cachyos.cachyos-pi.remove",
+        "org.cachyos.cachyos-pi.upgrade",
+        "org.cachyos.cachyos-pi.rate-mirrors",
+        "org.cachyos.cachyos-pi.install-built"
+    ];
+    if (packageInstallerActions.indexOf(action.id) >= 0 &&
+        subject.local && subject.active && subject.isInGroup("wheel")) {
+        return polkit.Result.YES;
+    }
+});

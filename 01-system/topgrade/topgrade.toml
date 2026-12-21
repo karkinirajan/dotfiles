@@ -12,8 +12,17 @@
 # which paru already updates in the system step.
 # Helm's native step errors when Helm is installed but has no repos configured;
 # a conditional custom command below updates repos only when at least one exists.
-disable = ["antigravity", "antigravity_cli", "helm"]
-no_self_update = true
+# Cursor IDE was removed; its remaining CLI shim is for Cursor Agent and cannot
+# update IDE extensions. Re-enable this step if Cursor IDE is installed again.
+# None of the installed skills are managed by gh skill. Other skill managers
+# and locally maintained skills handle them; re-enable if gh-managed skills are added.
+# self_update: topgrade is the AUR topgrade-bin package, so paru updates it in the
+# system step; its own updater would try to overwrite /usr/bin. (topgrade 18 removed
+# the old `no_self_update` key and now rejects the whole file if it is present.)
+# claude_code: the pacman claude-code package; `claude update` only prints "Updates are
+# disabled by your administrator". Plugins still update (claude_code_plugins).
+# antigravity_ide: replaced by the "Antigravity IDE extensions" custom command below.
+disable = ["antigravity", "antigravity_cli", "antigravity_ide", "helm", "cursor", "github_cli_skills", "self_update", "claude_code"]
 
 # On Unix systems, Topgrade should not be run as root, it
 # will run commands with sudo or equivalent where needed.
@@ -112,12 +121,8 @@ ask_retry = false
 # Run specific steps - same options as the command line flag
 # only = ["system", "emacs"]
 
-# Whether to self update
-#
-# this will be ignored if the binary is built without self update support
-#
-# available also via setting the environment variable TOPGRADE_NO_SELF_UPGRADE)
-# no_self_update = true
+# Self update: no key for it since topgrade 18; use "self_update" in `disable` above
+# (or the environment variable TOPGRADE_NO_SELF_UPGRADES).
 
 # Extra tracing filter directives
 # These are prepended to the `--log-filter` argument
@@ -151,6 +156,15 @@ ask_retry = false
 # "Python Environment" = "~/dev/.env/bin/pip install -i https://pypi.python.org/simple -U --upgrade-strategy eager jupyter"
 # "Custom command using interactive shell (unix)" = "-i vim_upgrade"
 "Helm repositories" = "sh -c 'if command -v helm >/dev/null 2>&1 && helm repo list 2>/dev/null | tail -n +2 | grep -q .; then helm repo update; fi'"
+# The IDE's bundled Node sometimes aborts while exiting, after the update has finished
+# (FATAL ERROR: v8::ToLocalChecked Empty MaybeLocal, exit 134; 3 of 72 terminal runs on
+# 2026-12-09, version 1.107.0). Retry once on that exit code only; anything else fails.
+"Antigravity IDE extensions" = "sh -c 'command -v antigravity-ide >/dev/null 2>&1 || exit 0; antigravity-ide --update-extensions; rc=$?; if [ $rc -eq 134 ]; then echo antigravity-ide aborted on exit, retrying once; antigravity-ide --update-extensions; rc=$?; fi; exit $rc'"
+# OpenClaw is an npm package in ~/.local, which Topgrade's own npm step does not
+# touch (it updates the nvm Node's globals). `ai update openclaw` installs the new
+# version with the system Node, validates the config against it, and restarts the
+# gateway only when the config is accepted. It does nothing when already current.
+"OpenClaw" = "sh -c 'test -x \"$HOME/.local/bin/ai\" || exit 0; exec \"$HOME/.local/bin/ai\" update openclaw'"
 
 
 [python]
@@ -409,7 +423,8 @@ arch_package_manager = "paru"
 # containers = ["archlinux-latest"]
 [containers]
 # Specify the containers to ignore while updating (Wildcard supported)
-# ignored_containers = ["ghcr.io/rancher-sandbox/rancher-desktop/rdx-proxy:latest", "docker.io*"]
+# Local project/test builds have no registry image to pull.
+ignored_containers = ["rs-duck-ff8:img", "rs-duck-ff6:img", "reelslicer-test-ubuntu:latest", "therapist-web:qa", "therapist-api:qa"]
 # Specify the runtime to use for containers (default: "docker", allowed values: "docker", "podman")
 # runtime = "podman"
 

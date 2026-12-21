@@ -96,7 +96,7 @@ CATEGORIES = [
     ]),
     ("Office, notes and productivity", True, [
         r"libreoffice-fresh", r"onlyoffice-bin", r"okular", r"obsidian", r"logseq-desktop-bin",
-        r"anytype-bin", r"notion-app-enhanced", r"todoist-appimage", r"korganizer", r"upwork",
+        r"anytype-bin", r"notion-app-enhanced", r"todoist-appimage", r"korganizer",
     ]),
     ("Media and graphics", True, [
         r"mpv", r"vlc.*", r"obs-studio", r"gimp", r"inkscape", r"spotify", r"strawberry",

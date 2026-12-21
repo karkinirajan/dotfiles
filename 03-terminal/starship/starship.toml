@@ -193,7 +193,7 @@ format   = "[$symbol$environment ]($style)"
 symbol   = " "
 style    = "fg:#fe8019"
 format   = '[$symbol($profile )(\($region\) )]($style)'
-disabled = false
+disabled = true
 
 [terraform]
 symbol   = "󱁢 "

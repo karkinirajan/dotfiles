@@ -35,6 +35,7 @@ bind(M .. " + SHIFT + W", exec("noctalia msg wallpaper-random"), "Switches to a 
 bind("Print", exec(d.shot_region), "Creates a screenshot of an area")
 bind(M .. " + Print", exec(d.shot_region), "Creates a screenshot of an area")
 bind(M .. " + SHIFT + S", exec(d.shot_region), "Creates a screenshot of an area")
+bind(M .. " + Delete", exec(d.shot_region), "Creates a screenshot of an area")
 bind("CTRL + Print", exec(d.shot_window), "Creates a screenshot of the active window")
 bind("ALT + Print", exec(d.shot_screen), "Creates a screenshot of the active display")
 

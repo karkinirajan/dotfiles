@@ -46,7 +46,7 @@ Optional plugins documented in `plugins.conf` (not installed in the baseline):
 
 | Shortcut | Action |
 |---|---|
-| `Print` / `SUPER + Print` / `SUPER + Shift + S` | Screenshot a selected area (drag for custom region, or click a window to snap) |
+| `Print` / `SUPER + Print` / `SUPER + Delete` / `SUPER + Shift + S` | Screenshot a selected area (drag for custom region, or click a window to snap) |
 | `Ctrl + Print` | Screenshot the active window (clamped to monitor bounds) |
 | `Alt + Print` | Screenshot the focused display |
 

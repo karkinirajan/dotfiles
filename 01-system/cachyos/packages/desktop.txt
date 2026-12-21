@@ -28,6 +28,7 @@
 #   bibata-cursor-theme-bin (AUR) the Bibata-Modern-Ice cursor named in uwsm/env and
 #                       environment.conf; the bare name lets paru pick the Material provider
 #   gnome-keyring       Secret Service for the gh login, Chrome, Brave and Electron apps (chapter 19.6)
+#   electron44          Mailspring runs on it but does not declare it; keep it explicit
 #   swash                    CachyOS repo or AUR only; it is not in Arch extra
 #   mailspring              CachyOS repo has an older build than the AUR; check the version you want
 #   google-chrome (AUR)     the default browser (mimeapps.list, BROWSER in uwsm/env and .zshrc)
@@ -53,6 +54,9 @@ cliphist
 deluge-gtk
 discord
 dolphin
+electron44
+flatpak
+fuseiso
 gnome-keyring
 gparted
 greetd
@@ -84,6 +88,7 @@ satty
 signal-desktop
 slurp
 swash
+telegram-desktop
 wireplumber
 vlc
 vlc-plugins-all

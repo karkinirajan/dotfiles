@@ -311,7 +311,6 @@ alias cp='cp -iv'
 alias mv='mv -iv'
 alias rm='rm -Iv'
 alias mkdir='mkdir -pv'
-alias cl='clear'
 alias h='history'
 alias reload='exec zsh'
 alias zshrc='${EDITOR:-nvim} ~/.zshrc'
@@ -534,7 +533,13 @@ alias localip="ip -4 addr show | awk '/inet / {print \$2}' | cut -d/ -f1"
 alias ports='ss -tulnp'
 alias sshconfig='${EDITOR:-nvim} ~/.ssh/config'
 
-# ─── LLM / Ollama ─────────────────────────────────────────────────────────────
+# ─── LLM / llama.cpp & Ollama ─────────────────────────────────────────────────
+alias qwen='llmfit run Qwen3.5-9B-Q6_K -c 16384'
+alias qwen-think='LLAMA_REASONING=on llmfit run Qwen3.5-9B-Q6_K -c 16384'
+alias qwen-server='llama-server -m ~/.cache/llmfit/models/Qwen3.5-9B-Q6_K.gguf -ngl 99 -np 1 -c 32768 -ctk q8_0 -ctv q8_0 --port 8080'
+alias wan='/home/kneeraazon/ComfyUI/run-wan.sh'
+alias comfy='/home/kneeraazon/ComfyUI/run-wan.sh'
+
 if command -v ollama >/dev/null 2>&1; then
   alias oll='ollama'
   alias ollls='ollama list'
@@ -716,12 +721,17 @@ command -v direnv >/dev/null 2>&1 && eval "$(direnv hook zsh)"
 command -v tldr >/dev/null 2>&1 && alias help='tldr'
 
 
-# Item 4: carapace: universal completion engine (500+ commands)
+# Item 4: carapace: universal completion engine (1000+ commands)
 if command -v carapace >/dev/null 2>&1; then
-  export CARAPACE_BRIDGES='zsh,fish,bash'
+  export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
+  export CARAPACE_MATCH=1   # case-insensitive matching
   zstyle ':completion:*' format $'\e[2;38;2;146;131;116mCompleting %d\e[m'
   source <(carapace _carapace zsh)
 fi
+
+# Autosuggestion keys: → accepts full suggestion, Ctrl+Space accepts, Alt+→ accepts one word
+bindkey '^ '     autosuggest-accept
+bindkey '^[[1;3C' forward-word
 
 # Item 6: navi: interactive cheatsheet TUI (Alt+G to avoid Ctrl+G=lazygit)
 if command -v navi >/dev/null 2>&1; then
@@ -886,3 +896,7 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/kneeraazon/.local/bin:$PATH"

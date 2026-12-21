@@ -2,7 +2,7 @@ config_version = 20
 
 [audio]
 enable_overdrive = true
-sound_volume = 0.99999997764825821
+sound_volume = 0.9999999776482582
 
 [bar]
 order = [ "kneeraazon", "default" ]
@@ -11,15 +11,18 @@ order = [ "kneeraazon", "default" ]
     enabled = false
 
     [bar.kneeraazon]
+    auto_hide_reserve_space = true
     border = "#cba6f7aa"
     border_width = 1.5
     capsule = true
     capsule_border = "#cba6f799"
-    capsule_fill = "on_primary"
+    capsule_border_width = 1.5
+    capsule_fill = "#000000"
+    capsule_opacity = 0.0
+    capsule_padding = 8.0
     capsule_radius = 2
-    capsule_thickness = 0.71999998763203621
+    capsule_thickness = 0.6599999889731407
     center = []
-    concave_edge_corners = false
     contact_shadow = true
     end = [
         "audio_visualizer",
@@ -42,12 +45,9 @@ order = [ "kneeraazon", "default" ]
     font_family = "JetBrains Mono"
     font_weight = 700
     margin_ends = 0
-    padding = 8
+    padding = 6
+    panel_overlap = -2
     radius = 0
-    radius_bottom_left = 0
-    radius_bottom_right = 0
-    radius_top_left = 0
-    radius_top_right = 0
     start = [ "workspaces", "media" ]
     thickness = 42
     widget_spacing = 8
@@ -64,7 +64,8 @@ sync_all_monitors = true
 enabled = true
 
 [control_center]
-width = 930
+sidebar = "full"
+sidebar_section = "full"
 
     [control_center.calendar]
     show_events_card = false
@@ -84,9 +85,16 @@ widget_order = []
 [location]
 address = "Kathmandu, Nepal"
 
+[lockscreen]
+blur_intensity = 0.0
+blurred_desktop = true
+monitors = [ "DP-2" ]
+tint_intensity = 0.0
+
 [lockscreen_widgets]
+enabled = true
 schema_version = 2
-widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@DP-2" ]
+widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@DP-2", "lockscreen-login-box@WAYLAND-1" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
@@ -116,6 +124,8 @@ widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@DP-2" ]
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -143,6 +153,37 @@ widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@DP-2" ]
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1"]
+    box_height = 196.0
+    box_width = 544.0
+    cx = 288.0
+    cy = 130.0
+    output = "WAYLAND-1"
+    placement_height = 312.0
+    placement_width = 576.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -160,6 +201,7 @@ vault_path = "/home/kneeraazon/Documents/kneeraazon"
 [plugin_settings."davinci13/containers"]
 hide_missing_runtimes = false
 panel_open_near_click = true
+panel_placement = "floating"
 show_stopped = true
 view_mode = "cards"
 
@@ -187,21 +229,14 @@ panel_open_near_click = true
 panel_placement = "attached"
 
 [plugins]
-auto_update = "all"
+auto_update = "none"
 enabled = [
     "felipeartur/ai-usagebar",
     "tmelik/system-monitor",
-    "noctalia/notes",
     "nilsonlinux/speedtest-meter",
-    "noctalia/timer",
-    "noctalia/translator",
-    "noctalia/wallhaven",
-    "noctalia/wallpaper_depth",
-    "noctalia/umbriel-companion",
     "azokyen/spotify-media",
     "davinci13/containers",
-    "goatnath/spotify-lyrics",
-    "davemhammer/obsidian"
+    "goatnath/spotify-lyrics"
 ]
 
     [[plugins.source]]
@@ -215,14 +250,22 @@ enabled = [
     name = "community"
 
 [shell]
-app_icon_color = "#01C4FC"
-font_family = "DejaVu Sans"
+app_icon_color = "on_hover"
+font_family = "JetBrains Mono"
+panel_anchor_bar = "kneeraazon"
+password_style = "random"
+polkit_agent = false
+readline_shortcuts = true
+settings_expand_all_groups = true
 settings_window_translucent = true
+
+    [shell.greeter_sync]
+    auto_sync = true
 
     [shell.launcher]
     app_grid = true
-    category_icons_only = true
     compact = true
+    default_view = "all"
     pinned = [
         "google-chrome",
         "code",
@@ -239,40 +282,69 @@ settings_window_translucent = true
         "brave-gfgbgjphjkdhefmnmbhogcpckgpapbag-Default",
         "signal",
         "org.telegram.desktop",
-        "brave-browser"
+        "brave-browser",
+        "chrome-fpmplnejjpjicdicamiacldmgafjlkki-Default"
     ]
-    show_app_actions = true
+    sort_by_usage = false
 
     [shell.panel]
-    clipboard_placement = "attached"
+    border_color = "error_container"
+    border_width = 2.0
+    clipboard_position = "auto"
+    control_center_placement = "floating"
     floating_layer = "top"
+    floating_offset = 4
     list_item_background = true
-    open_near_click_control_center = false
-    polkit_placement = "attached"
-    transparency_mode = "glass"
+    open_near_click_clipboard = true
+    open_near_click_wallpaper = true
+    polkit_position = "auto"
+    wallpaper_placement = "floating"
+
+    [shell.screenshot]
+    annotate = true
+    confirm_region = true
+    copy_on_close = true
+    copy_to_clipboard = true
+    format = "jpeg"
+    save_to_file = true
 
     [shell.session]
     grid = true
 
     [shell.shadow]
-    alpha = 0.99999997764825821
-    direction = "center"
+    alpha = 0.9999999776482582
 
     [shell.window_switcher]
+    colorize_icons = true
+    current_workspace_only = true
     mru = true
+    style = "grid"
 
 [theme]
-builtin = "Catppuccin"
-community_palette = "Breeze"
+builtin = "Ayu"
+community_palette = "ADW"
 custom_palette = "CatppuccinMocha"
-mode = "dark"
 shell_mode = "dark"
 source = "custom"
 sync_color_scheme = false
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "alacritty", "btop", "foot", "gtk4", "qt", "starship" ]
+    builtin_ids = [
+        "alacritty",
+        "btop",
+        "cava",
+        "emacs",
+        "foot",
+        "gtk3",
+        "gtk4",
+        "ghostty",
+        "helix",
+        "hyprland",
+        "kcolorscheme",
+        "kitty",
+        "qt"
+    ]
     community_ids = [
         "antigravity",
         "claude-code",
@@ -296,36 +368,25 @@ wallpaper_scheme = "m3-content"
     ]
 
 [wallpaper]
-edge_smoothness = 0.0
+directory = "/home/kneeraazon/Pictures/Wallpapers"
+directory_dark = "/home/kneeraazon/Pictures/Wallpapers"
+directory_light = "/home/kneeraazon/Pictures/Wallpapers"
+fill_color = "primary"
 fill_mode = "fit"
 
     [wallpaper.default]
-    path = "/home/kneeraazon/Pictures/wallhaven-x8gkpo.jpg"
+    path = "/home/kneeraazon/Pictures/Screenshots/screenshot-20261119-133314.png"
 
     [wallpaper.last]
-    path = "/home/kneeraazon/Pictures/wallhaven-x8gkpo.jpg"
+    path = "/home/kneeraazon/Pictures/Screenshots/screenshot-20261119-133314.png"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/kneeraazon/Pictures/wallhaven-x8gkpo.jpg"
+    path = "/home/kneeraazon/Pictures/Screenshots/screenshot-20261119-133314.png"
 
     [[wallpaper.favorite]]
-    builtin_palette = "Catppuccin"
-    palette_source = "builtin"
-    path = "color:#6913D1"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
+    custom_palette = "CatppuccinMocha"
+    palette_source = "custom"
     path = "/home/kneeraazon/.wallpapers/thumb-1920-1356859.png"
-    theme_mode = "auto"
-
-    [[wallpaper.favorite]]
-    path = "/home/kneeraazon/.wallpapers/1356855.png"
-    theme_mode = "auto"
-
-    [[wallpaper.favorite]]
-    builtin_palette = "Ayu"
-    palette_source = "builtin"
-    path = "/home/kneeraazon/.wallpapers/1360645.jpeg"
     theme_mode = "dark"
 
     [[wallpaper.favorite]]
@@ -349,25 +410,7 @@ fill_mode = "fit"
     theme_mode = "dark"
 
     [[wallpaper.favorite]]
-    path = "/home/kneeraazon/.wallpapers/25755707.jpg"
-    theme_mode = "auto"
-
-    [[wallpaper.favorite]]
-    custom_palette = "CatppuccinMocha"
-    palette_source = "custom"
-    path = "/home/kneeraazon/.wallpapers/Wallpaper22.png"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    path = "/home/kneeraazon/.wallpapers/city-building-near-water-shot-from-bars-bridge.jpg"
-    theme_mode = "auto"
-
-    [[wallpaper.favorite]]
     path = "/home/kneeraazon/.wallpapers/gruvbox_dypuzktoewk71.png"
-    theme_mode = "auto"
-
-    [[wallpaper.favorite]]
-    path = "/home/kneeraazon/.wallpapers/gruvbox_fkaz52mvm3l71.png"
     theme_mode = "auto"
 
     [[wallpaper.favorite]]
@@ -383,10 +426,16 @@ fill_mode = "fit"
     theme_mode = "auto"
 
     [[wallpaper.favorite]]
-    palette_source = "wallpaper"
+    custom_palette = "CatppuccinMocha"
+    palette_source = "custom"
     path = "/home/kneeraazon/.wallpapers/wallpaperflare.com_wallpaper.jpg"
-    theme_mode = "auto"
-    wallpaper_scheme = "m3-content"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    custom_palette = "CatppuccinMocha"
+    palette_source = "custom"
+    path = "/home/kneeraazon/Pictures/Screenshots/screenshot-20261119-133314.png"
+    theme_mode = "dark"
 
 [weather]
 unit = "imperial"
@@ -400,32 +449,31 @@ font_weight = 400
 title_scroll = "on_hover"
 
 [widget.ai_usage_claude]
-capsule = true
-color_by_usage = true
-extras = "countdown"
-glyph_position = "before"
-show_glyph = true
+capsule_opacity = 0.0
+capsule_radius = 2
+extras = "none"
+glyph_position = "after"
+show_exhausted_value = true
 show_name = true
-show_value = true
 type = "felipeartur/ai-usagebar:bar"
-vendor = "anthropic"
-visualization = "gauge"
+visualization = "none"
 
 [widget.bar_6]
-enabled = false
 type = "davinci13/containers:bar"
 
 [widget.bluetooth]
 enabled = false
 
 [widget.brightness]
-enabled = false
 show_glyph = true
 show_label = true
 show_when_unavailable = true
 
 [widget.clipboard]
-capsule = true
+anchor = true
+capsule_padding = 5
+capsule_radius = 2
+font_scale = 0.99
 
 [widget.clock]
 capsule = true
@@ -457,7 +505,7 @@ capsule_radius = 4
 color = "tertiary"
 hide_when_no_media = true
 icon_color = "error"
-scale = 1.1000000000000001
+scale = 1.1
 show_progress = true
 title_scroll = "always"
 
@@ -467,7 +515,7 @@ icon_color = "#28B8AF"
 show_label = false
 
 [widget.nightlight]
-glyph = "moon-off"
+glyph = "moon-stars"
 icon_color = "#C14E0B"
 tooltip = "Click to toggle · scroll to adjust warmth"
 type = "custom_button"
@@ -488,13 +536,19 @@ color = "hover"
 icon_color = "on_surface"
 
 [widget.session]
-capsule_padding = 10
+anchor = true
+capsule_border_width = 2.0
+capsule_padding = 16
+capsule_radius = 2
+color = "#E80B84"
+font_family = "JetBrains Mono"
+font_weight = 700
+scale = 0.9500000000000001
 
 [widget.settings]
 icon_color = "secondary"
 
 [widget.status]
-enabled = false
 type = "davemhammer/obsidian:status"
 
 [widget.summary]
@@ -527,9 +581,15 @@ show_top_processes = false
 show_upload = false
 
 [widget.tray]
-capsule_radius = 2
-hide_passive = false
-scroll_repeat = "gesture"
+anchor = true
+capsule_border = "primary"
+capsule_fill = "scrim"
+capsule_foreground = "on_primary"
+capsule_opacity = 0.0
+color = "primary"
+colorize_icons = true
+icon_color = "primary"
+match_adjacent_spacing = true
 
 [widget.volume]
 capsule = true
@@ -537,7 +597,6 @@ icon_color = "#FFFFFF"
 show_label = false
 
 [widget.weather]
-enabled = false
 icon_color = "primary"
 max_length = 222
 show_temperature = true
@@ -550,7 +609,7 @@ capsule_radius = 4
 empty_color = "#F84505"
 focused_color = "#FF6B00"
 focused_output_only = true
-font_scale = 1.1200000000000001
+font_scale = 1.12
 font_weight = 500
 hide_when_empty = true
 inactive_pill_size = 1.2

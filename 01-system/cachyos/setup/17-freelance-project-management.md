@@ -8,7 +8,6 @@ last_verified: 2026-10-29
 status: current
 sources:
   - https://hub.docker.com/r/invoiceninja/invoiceninja
-  - https://support.upwork.com/hc/en-us/articles/211064108-How-to-troubleshoot-our-desktop-app-Linux
   - https://wiki.archlinux.org/title/Dolphin
 ---
 
@@ -16,7 +15,7 @@ sources:
 
 ## Purpose
 
-Invoicing, the Upwork desktop app, and the PDF and calendar tools a freelance workflow needs on a Hyprland machine without KDE Plasma.
+Invoicing, and the PDF and calendar tools a freelance workflow needs on a Hyprland machine without KDE Plasma.
 
 ## 17.1 Invoicing and finance
 
@@ -31,11 +30,7 @@ Invoicing, the Upwork desktop app, and the PDF and calendar tools a freelance wo
 - **Wave Accounting**: <https://www.waveapps.com/>. The Starter plan is free (invoices, estimates, manual statement upload); bank import and extra collaborators need Pro ($19 a month). Wave is reported to support the US and Canada only, and outside them an invoice can be exported as PDF or a link but not sent through Wave. <!-- UNVERIFIED: country limits rest on 2020 to 2021 search snippets; Wave's help article returned 403 -->
 - **AND.CO** was shut down: Fiverr Workspace (AND.CO) closed on 2026-03-01 and its data was deleted; `and.co` redirects to `fiverr.com`. The entry was removed.
 
-## 17.2 Upwork app
-
-Install the vendor-package recipe in [`aur/upwork/`](../aur/upwork/README.md). It repackages the official `.deb` with its bundled runtime; the AUR `upwork` package instead depends on `electron36`, which reached end of life on 2025-10-27 (see that README for the trade-off). Upwork's time tracker names only "Ubuntu on Xorg" as supported; screenshot capture does not work in Wayland sessions, so the app launches in Hyprland for chat and contracts but hourly tracking needs a supported Xorg session ([Upwork's Linux guide](https://support.upwork.com/hc/en-us/articles/211064108-How-to-troubleshoot-our-desktop-app-Linux)). <!-- UNVERIFIED: Upwork support position on non-Ubuntu Xorg sessions -->
-
-## 17.3 PDF viewer
+## 17.2 PDF viewer
 
 ```bash
 sudo pacman -S --needed okular
@@ -50,10 +45,10 @@ XDG_MENU_PREFIX=arch- kbuildsycoca6 --noincremental
 
 Alternatively export `XDG_MENU_PREFIX=arch-` in the Hyprland/uwsm environment. Label: `machine-only`.
 
-## 17.4 Calendar
+## 17.3 Calendar
 
 `korganizer` is not standalone: the Arch package pulls the Akonadi/PIM stack (39 runtime dependencies). Thunderbird's built-in calendar (CalDAV, and Graph in 158 and 159) is already installed. Lighter standalone options in `extra`, untested on Hyprland: `merkuro` 26.08.2, `gnome-calendar` 51.0, `calcurse` 4.8.2. <!-- UNVERIFIED: usability of the alternatives on Hyprland -->
 
 ## Sources
 
-- Ledger: cluster C10, topics `Invoice Ninja`, `Wave`, `AND.CO`, `Upwork`, `Okular`, `korganizer` in [`LEDGER.csv`](../../../docs/modernization/LEDGER.csv)
+- Ledger: cluster C10, topics `Invoice Ninja`, `Wave`, `AND.CO`, `Okular`, `korganizer` in [`LEDGER.csv`](../../../docs/modernization/LEDGER.csv)

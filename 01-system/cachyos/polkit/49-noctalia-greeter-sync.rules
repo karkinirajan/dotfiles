@@ -1,0 +1,17 @@
+// Install as /etc/polkit-1/rules.d/49-noctalia-greeter-sync.rules (root-owned, mode 644).
+//
+// With shell.greeter_sync.auto_sync = true, Noctalia runs
+// `pkexec noctalia-greeter-apply-appearance --sync` every time the theme, wallpaper
+// or colours change, so the greetd login screen follows the shell. The policy that
+// noctalia-greeter ships for that action is auth_admin with no caching, so every
+// change made in the Noctalia settings asked for the account password.
+//
+// This rule answers YES for that one action, and only for a wheel member in their own
+// active local session. Nothing else is exempted: every other polkit action still
+// asks as before. The prompt returns if the line is removed.
+polkit.addRule(function(action, subject) {
+    if (action.id === "org.noctalia.greeter.sync-appearance" &&
+        subject.local && subject.active && subject.isInGroup("wheel")) {
+        return polkit.Result.YES;
+    }
+});

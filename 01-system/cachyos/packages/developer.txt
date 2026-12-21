@@ -1,19 +1,18 @@
 # Optional full development profile installed on the primary CachyOS machine.
 # Lines marked (AUR) are built from the Arch User Repository.
-# Upwork uses the bundled-runtime PKGBUILD at ../aur/upwork/PKGBUILD because
-# the AUR recipe builds a large Electron runtime from Chromium sources.
 
 # Official repositories (CachyOS repos first, then Arch)
 #
 # Notes:
 #   lact           enable its daemon for the GUI to apply settings: systemctl enable --now lactd
 #   docker-machine was removed: archived upstream in 2025-07
-#   graft          Claude Code context tool (CachyOS repo); claude-code and claude-desktop are listed below
+#   claude-code and claude-desktop are listed below
 #
 # Removed on 2026-11-11 and 2026-11-12 (databases, cloud CLIs, infrastructure tools, IDEs and
 # local AI): see 01-system/cachyos/workstation-changes.md for the list and the reasons.
 # PostgreSQL with pgvector stays; 06-tools/pgvector-demo/ builds a demo database on it.
 amdgpu_top
+aws-cli
 brave-bin
 # claude-code and claude-desktop come from the CachyOS repo; on plain Arch they are AUR-only.
 claude-code
@@ -23,12 +22,12 @@ docker
 docker-buildx
 docker-compose
 glances
-graft
 helm
 inxi
 k9s
 kubectl
 lact
+llmfit
 lm_sensors
 minikube
 ncdu
@@ -37,6 +36,8 @@ nodejs
 npm
 nvm
 nvtop
+openai-codex
+openai-codex-voice
 opentofu
 pgvector
 pnpm
@@ -53,10 +54,11 @@ yarn
 zed
 
 # AUR packages
-#   stremio-linux-shell: upstream distributes Stremio as a Flatpak (flatpak install com.stremio.Stremio);
-#   the AUR package is a thin community build with one vote.
+#   stremio: the AUR Qt client (4.4.183). It replaced stremio-linux-shell, which stopped starting with
+#   "libplacebo.so.387 not found" (Arch ffmpeg wanted .387, the CachyOS libplacebo and mpv provided .360);
+#   upgrading libplacebo and mpv together fixed the libraries. Upstream also ships a Flatpak
+#   (flatpak install com.stremio.Stremio). See 01-system/cachyos/workstation-changes.md.
 #   notion-app-enhanced was dropped: it repackages a 2022 Electron 18 build and there is no Linux app; use Notion in the browser.
-#   upwork is installed from the local PKGBUILD in ../aur/upwork/, not downloaded from the AUR.
 #   antigravity, antigravity-cli (agy) and antigravity-ide are three separate Google products.
 #   voice-agent-git and the claude-* packages are Claude Code companions; gh-dash is a GitHub TUI.
 antigravity  (AUR)
@@ -68,10 +70,13 @@ claude-mem  (AUR)
 claude-science  (AUR)
 claude-vault  (AUR)
 claudectx-bin  (AUR)
+codesight  (AUR)
 docker-rootless-extras  (AUR)
 gh-dash  (AUR)
 slack-desktop  (AUR)
-stremio-linux-shell  (AUR)
+stremio  (AUR)
 sublime-text-4  (AUR)
+visual-studio-code-bin  (AUR)
 voice-agent-git  (AUR)
+zcode  (AUR)
 zoom  (AUR)

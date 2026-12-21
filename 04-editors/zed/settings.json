@@ -1,4 +1,5 @@
 {
+    "cli_default_open_behavior": "existing_window",
     "disable_ai": true,
     "show_signature_help_after_edits": true,
     "auto_signature_help": true,
@@ -69,6 +70,9 @@
             "settings": {},
         },
     },
+    // Reopen the windows, projects and unsaved buffers of the previous run on every
+    // start, so the layout script can launch plain `zeditor` and land where you left off.
+    "restore_on_startup": "last_session",
     "session": {
         "trust_all_worktrees": true,
     },
@@ -91,15 +95,15 @@
         },
         "dock": "right",
         "default_model": {
-            "provider": "ollama",
-            "model": "deepseek-v4-flash:cloud",
+            "provider": "vercel_ai_gateway",
+            "model": "anthropic/claude-opus-5.5",
             "enable_thinking": true,
         },
         "favorite_models": [],
         "model_parameters": [],
     },
     "base_keymap": "VSCode",
-    "theme": "Catppuccin Mocha",
+    "theme": "Monokai-og",
     "icon_theme": "Material Icon Theme",
     "buffer_font_family": "JetBrains Mono",
     "buffer_font_size": 14,
@@ -335,5 +339,22 @@
     "status_bar": {
         "line_endings_button": false,
         "active_encoding_button": "enabled",
+    },
+    "language_models": {
+        "vercel_ai_gateway": {
+            "api_url": "https://ai-gateway.vercel.sh/coding-agent/v1",
+            "available_models": [
+                {
+                    "name": "anthropic/claude-opus-5.5",
+                    "display_name": "Claude Opus 5.5",
+                    "max_tokens": 1000000,
+                    "max_output_tokens": 128000,
+                    "capabilities": {
+                        "tools": true,
+                        "images": true
+                    }
+                }
+            ]
+        }
     },
 }

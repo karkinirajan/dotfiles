@@ -18,7 +18,7 @@ sources:
 CachyOS/Arch Wayland desktop: Hyprland compositor with Noctalia as the shell
 (bar, launcher, clipboard history, control center), which replaces Waybar, wofi and mako.
 
-The manifest installs `hyprland-shortcuts.md` at `~/hyprland-shortcuts.md`.
+The manifest installs `hyprland-shortcuts.md` at `~/Documents/hyprland-shortcuts.md`.
 
 ## Version and config-format hold (read first)
 
@@ -33,7 +33,7 @@ Hyprland 0.57.0 no longer reads `.conf` files: with only `hyprland.conf` it igno
 
 ```text
 hyprland/
-├── hyprland-shortcuts.md          → ~/hyprland-shortcuts.md
+├── hyprland-shortcuts.md          → ~/Documents/hyprland-shortcuts.md
 │                                  # Full keybind cheat sheet, maintained by hand
 │                                  #   in step with keybinds.conf (no generator exists);
 │                                  #   compare the two whenever a bind changes.
@@ -126,6 +126,8 @@ hyprland/
 │       │                              #   unlocking; hypridle and Super+L call it. See "Fullscreen
 │       │                              #   blank and the lock-screen crash" in Notes.
 │       ├── minimize.sh, restore.sh, screenshot.sh
+│       ├── workspace-layout.sh        # Opens Chrome, terminal, Zed and Spotify on workspaces 1 to 4.
+│       │                              #   Kept but NOT started at login; see "Startup" in Notes.
 │       ├── volume.sh                  # PipeWire/wpctl volume control with 150% boost ceiling
 │       ├── nightlight-temperature.sh  # Scroll wheel handler (2500–6500 K in 250 K steps)
 │       ├── noctalia-watchdog.sh       # Runs `noctalia` in a restart-on-crash loop.
@@ -313,6 +315,23 @@ directory [/proc/self/exe]`, nothing to do with the plugins themselves.
 Restart Hyprland (or reboot) to fix it.
 
 ## Notes
+
+- **Startup (2026-12-02): an empty session.** Nothing opens at login and no workspace
+  is pre-filled: Hyprland starts on an empty workspace 1, and workspaces appear only when
+  you use them (the Noctalia bar hides empty ones, `hide_when_empty = true`, and no
+  workspace rule is `persistent`). The one app that starts is **Mailspring, tray-only**:
+  `~/.config/autostart/Mailspring.desktop` runs `mailspring --background`, so it sits in
+  the tray with no window. Nothing in `config/autostart.lua` or `autostart.conf` launches
+  an app; their `exec-once` lines are session infrastructure only.
+
+  `scripts/workspace-layout.sh` is kept, but not started. It opens Google Chrome on
+  workspace 1, a terminal (Alacritty) on 2, Zed on 3 and native Spotify on 4, one app at
+  a time, waiting for each window, through `uwsm app`; apps that are already open are
+  left where they are, so it is safe to run by hand: `~/.config/hypr/scripts/workspace-layout.sh`.
+  Log: `$XDG_RUNTIME_DIR/hypr-workspace-layout.log`. To start it at every login again, add
+  `hl.exec_cmd(d.scripts .. "workspace-layout.sh")` to the `hyprland.start` hook in
+  `config/autostart.lua` and `exec-once = ~/.config/hypr/scripts/workspace-layout.sh &` to
+  `config/autostart.conf`.
 
 - **Fullscreen blank and the lock-screen crash (2026-11).** Two separate faults
   on the MSI MAG 275QF over DisplayPort, both fixed in `hypr/config/look.lua`
