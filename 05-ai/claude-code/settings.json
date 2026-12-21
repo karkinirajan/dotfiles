@@ -1,6 +1,8 @@
 {
   "permissions": {
-    "allow": [],
+    "allow": [
+      "Bash(node dist/cli.js:*)"
+    ],
     "deny": [
       "Bash(sudo *)",
       "Bash(git push *)",
@@ -22,42 +24,256 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus",
+  "hooks": {},
   "worktree": {
     "baseRef": "head"
   },
   "enableWorkflows": true,
+  "statusLine": {
+    "type": "command",
+    "command": "for f in \"$HOME\"/.claude/plugins/synced/*/1ad805f9-9814-40e4-9487-2be1957be258/scripts/statusline.sh; do [ -f \"$f\" ] && exec bash \"$f\"; done; true",
+    "padding": 0,
+    "refreshInterval": 10
+  },
+  "footerLinksRegexes": [],
   "enabledPlugins": {
     "vercel@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
-    "pydantic-ai@claude-plugins-official": true,
+    "pydantic-ai@claude-plugins-official": false,
     "superpowers@claude-plugins-official": true,
     "code-review@claude-plugins-official": true,
     "context7@claude-plugins-official": true,
-    "skill-creator@claude-plugins-official": true,
+    "skill-creator@claude-plugins-official": false,
     "code-simplifier@claude-plugins-official": true,
-    "github@claude-plugins-official": true,
+    "github@claude-plugins-official": false,
     "playwright@claude-plugins-official": true,
     "claude-md-management@claude-plugins-official": true,
     "feature-dev@claude-plugins-official": true,
     "security-guidance@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
-    "ralph-loop@claude-plugins-official": true,
+    "ralph-loop@claude-plugins-official": false,
     "claude-code-setup@claude-plugins-official": true,
     "commit-commands@claude-plugins-official": true,
-    "supabase@claude-plugins-official": true,
+    "supabase@claude-plugins-official": false,
     "pr-review-toolkit@claude-plugins-official": true,
     "pyright-lsp@claude-plugins-official": true,
     "chrome-devtools-mcp@claude-plugins-official": true,
-    "plugin-dev@claude-plugins-official": true,
-    "slack@claude-plugins-official": true,
-    "agent-sdk-dev@claude-plugins-official": true,
-    "greptile@claude-plugins-official": true,
+    "plugin-dev@claude-plugins-official": false,
+    "slack@claude-plugins-official": false,
+    "agent-sdk-dev@claude-plugins-official": false,
+    "greptile@claude-plugins-official": false,
     "remember@claude-plugins-official": true,
-    "learning-output-style@claude-plugins-official": true,
-    "firecrawl@claude-plugins-official": true,
-    "huggingface-skills@claude-plugins-official": true,
-    "atomic-agents@claude-plugins-official": true
+    "learning-output-style@claude-plugins-official": false,
+    "firecrawl@claude-plugins-official": false,
+    "huggingface-skills@claude-plugins-official": false,
+    "atomic-agents@claude-plugins-official": false,
+    "token-shield@synced": false,
+    "cowork-mem@synced": false,
+    "tokenbudget@synced": false,
+    "blue-collar-governance-plugin@synced": false,
+    "slack@synced": false,
+    "perf-profiler@synced": false,
+    "resumenext-linkedin-resume@synced": false,
+    "chrome-extension-builder@synced": false,
+    "clarify@synced": false,
+    "agent-protocols@synced": false,
+    "huggingface-skills@synced": false,
+    "claude2figma@synced": false,
+    "codesign@synced": false,
+    "ESP32@synced": false,
+    "pitch-agent@synced": false,
+    "agent-estimate@synced": false,
+    "claude-md-management@synced": false,
+    "agency-mcp@synced": false,
+    "claude-patterns@synced": false,
+    "mattpocock-skills@synced": false,
+    "clickhouse-best-practices@synced": false,
+    "design-superpowers@synced": false,
+    "mcp-server-dev@synced": false,
+    "lesslop@synced": false,
+    "effort-optimizer@synced": false,
+    "cognee-memory@synced": false,
+    "claude-code-setup@synced": false,
+    "roblox-dev@synced": false,
+    "design@synced": false,
+    "truthstone-practices@synced": false,
+    "solofounder@synced": false,
+    "modern-web-guidance@synced": false,
+    "platform-skills@synced": false,
+    "notion@synced": false,
+    "a11y-enforcer@synced": false,
+    "16-minds@synced": false,
+    "databricks@synced": false,
+    "opencode@synced": false,
+    "neon@synced": false,
+    "mintlify@synced": false,
+    "skill-creator@synced": false,
+    "hyperflow@synced": false,
+    "10x-Team@synced": false,
+    "sales@synced": false,
+    "marketing@synced": false,
+    "productivity@synced": false,
+    "engineering@synced": false,
+    "seat-handoff@synced": false,
+    "prompt-brain@synced": false,
+    "keel@synced": false,
+    "critique@synced": false,
+    "supabase@synced": false,
+    "design-skills@synced": false,
+    "code-modernization@synced": false,
+    "pdf-viewer@synced": false,
+    "commercial-legal@synced": false,
+    "desktop-commander@synced": false,
+    "small-business-ai-rules@synced": false,
+    "aws-core@synced": false,
+    "cowork-plugin-management@synced": false,
+    "agent-engineering@synced": false,
+    "awesome-repositories@synced": false,
+    "marketing-ideas@synced": false,
+    "agent-memory@synced": false,
+    "statusline-for-claude-code@synced": false,
+    "tldr@synced": false,
+    "workflow-audit@synced": false,
+    "claude-tag-data-viz@synced": false,
+    "slack-by-salesforce@synced": false,
+    "finance@synced": false,
+    "Notion@synced": false,
+    "cache-guard@synced": false,
+    "video-shotcraft@synced": false,
+    "ip-legal@synced": false,
+    "swiftui-app-design@synced": false,
+    "docker-skills@synced": false,
+    "base44@synced": false,
+    "agentic-sdlc-kit@synced": false,
+    "cairn-memory@synced": false,
+    "spec-security-review@synced": false,
+    "chat-search@synced": false,
+    "develop21@synced": false,
+    "tts@synced": false,
+    "beads-superpowers@synced": false,
+    "codex-review@synced": false,
+    "project-artifact@synced": false,
+    "legal@synced": false,
+    "vercel@synced": false,
+    "claude-memory@synced": false,
+    "system-design-skills@synced": false,
+    "deploy-on-aws@synced": false,
+    "finecomb@synced": false,
+    "code-map@synced": false,
+    "audit-suite@synced": false,
+    "agentics-beyond-code@synced": false,
+    "small-business@synced": false,
+    "forge@synced": false,
+    "image-generation@synced": false,
+    "session-report@synced": false,
+    "security-guidance@synced": false,
+    "handoff@synced": false,
+    "website-design@synced": false,
+    "agentone-token-compression@synced": false,
+    "one-shot-prompting@synced": false,
+    "product-tracking-skills@synced": false,
+    "claude-for-financial-advisors@synced": false,
+    "rankedin@synced": false,
+    "figma@synced": false,
+    "cloudflare@synced": false,
+    "product-management@synced": false,
+    "ai-employees@synced": false,
+    "agent-design@synced": false,
+    "context7@synced": false,
+    "prompt-enhancer-pack@synced": false,
+    "skill-doctor@synced": false,
+    "prompt-sharpener@synced": false,
+    "infrastructure-change-readiness@synced": false,
+    "samautomation-workflows@synced": false,
+    "create-smartfolder@synced": false,
+    "token-saver@synced": false,
+    "feature-dev@synced": false,
+    "parallax-threejs@synced": false,
+    "agentic-council@synced": false,
+    "ai-mentor@synced": false,
+    "zoom-plugin@synced": false,
+    "postiz@synced": false,
+    "confluence@synced": false,
+    "context-handoff@synced": false,
+    "caveman@synced": false,
+    "jira@synced": false,
+    "corporate-legal@synced": false,
+    "operations@synced": false,
+    "rust-cli-skills@synced": false,
+    "customer-support@synced": false,
+    "agent-sdk-dev@synced": false,
+    "megapowers@synced": false,
+    "senior-engineering-partner@synced": false,
+    "humanizer@synced": false,
+    "ai-integration-architect@synced": false,
+    "searchfit-seo@synced": false,
+    "smooth-ux@synced": false,
+    "omniout@synced": false,
+    "study_with_claude@synced": false,
+    "dent-expert-panel@synced": false,
+    "playwright@synced": false,
+    "human-resources@synced": false,
+    "save-your-work@synced": false,
+    "ui-consistency@synced": false,
+    "backend-performance-review@synced": false,
+    "meta-dev@synced": false,
+    "product-legal@synced": false,
+    "cloud-local-bridge@synced": false,
+    "superpowers@synced": false,
+    "claude-security@synced": false,
+    "prompt-master@synced": false,
+    "langfuse@synced": false,
+    "grill@synced": false,
+    "backend-design@synced": false,
+    "token-usage@synced": false,
+    "ralph-loop@synced": false,
+    "session-handoff@synced": false,
+    "bio-research@synced": false,
+    "zeroguess@synced": false,
+    "token-inspector@synced": false,
+    "plugin-dev@synced": false,
+    "reverse-engineering@synced": false,
+    "arxitect@synced": false,
+    "prisma@synced": false,
+    "agentic-harness@synced": false,
+    "claudemeter@synced": false,
+    "claude-vitals@synced": false,
+    "seo-audit@synced": false,
+    "wherewasi@synced": false,
+    "deep-review@synced": false,
+    "cc-token-statusline@synced": false,
+    "scaffold@synced": false,
+    "compact-ready@synced": false,
+    "memory-bank@synced": false,
+    "enterprise-search@synced": false,
+    "liquid-glass@synced": false,
+    "code-review@synced": false,
+    "ui-design-review@synced": false,
+    "scientific-coding@synced": false,
+    "supermatt@synced": false,
+    "skillers@synced": false,
+    "receipts@synced": false,
+    "commit-commands@synced": false,
+    "zizi-skills@synced": false,
+    "claude-context-optimizer@synced": false,
+    "claude-stats@synced": false,
+    "humanize-kit@synced": false,
+    "burn@synced": false,
+    "data@synced": false,
+    "kubernetes-mastery@synced": false,
+    "obsidian-sync@synced": false,
+    "ai-memory-reader@synced": false,
+    "adaptive-agent@synced": false,
+    "stripe@synced": false,
+    "github@synced": false,
+    "opencode-subagent-mcp@synced": false,
+    "frontend-design@synced": false,
+    "code-simplifier@synced": false,
+    "brightdata-plugin@synced": false,
+    "active-memory@synced": false,
+    "obsidian-notes@synced": false,
+    "prompt-optimizer@synced": false,
+    "setup-audit@synced": false
   },
   "outputStyle": "Concise",
   "sandbox": {
@@ -68,6 +284,9 @@
   "modelSettings": {
     "claude-sonnet-5-5": {
       "effortLevel": "xhigh"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
     }
   },
   "dialogExpiry": "5m",
@@ -115,5 +334,142 @@
       "**Org-specific CLIs**: None configured",
       "routine under local project workspaces: uv, pytest, ruff, pnpm, npx, npm, cargo, git (local read/commit operations), and package.json/pyproject.toml script runs (build, dev, lint, typecheck, test) are routine project tooling"
     ]
-  }
+  },
+  "env": {
+    "TOKEN_QUOTA_DAILY": "999999999999"
+  },
+  "deniedMcpServers": [
+    {
+      "serverName": "claude.ai Claude Docs"
+    },
+    {
+      "serverName": "claude.ai awesome-repositories"
+    },
+    {
+      "serverName": "claude.ai agency-mcp"
+    },
+    {
+      "serverName": "claude.ai Develop21"
+    },
+    {
+      "serverName": "claude.ai Fathom – Your Meeting Intelligence Layer"
+    },
+    {
+      "serverName": "claude.ai CodeWords"
+    },
+    {
+      "serverName": "claude.ai Base44"
+    },
+    {
+      "serverName": "claude.ai MDN"
+    },
+    {
+      "serverName": "claude.ai Intuit QuickBooks"
+    },
+    {
+      "serverName": "claude.ai Windsor.ai"
+    },
+    {
+      "serverName": "claude.ai Datadog"
+    },
+    {
+      "serverName": "claude.ai Semrush"
+    },
+    {
+      "serverName": "claude.ai Zoom for Claude"
+    },
+    {
+      "serverName": "claude.ai Legal Data Hunter"
+    },
+    {
+      "serverName": "claude.ai MongoDB Atlas"
+    },
+    {
+      "serverName": "claude.ai Ahrefs"
+    },
+    {
+      "serverName": "claude.ai ElevenLabs"
+    },
+    {
+      "serverName": "claude.ai ElevenLabs (2)"
+    },
+    {
+      "serverName": "claude.ai Prisma-Remote"
+    },
+    {
+      "serverName": "claude.ai resumenext-linkedin-resume"
+    },
+    {
+      "serverName": "claude.ai uxkin"
+    },
+    {
+      "serverName": "claude.ai rankedin"
+    },
+    {
+      "serverName": "claude.ai github"
+    },
+    {
+      "serverName": "claude.ai Google Slides"
+    },
+    {
+      "serverName": "claude.ai Google Sheets"
+    },
+    {
+      "serverName": "claude.ai Google Docs"
+    },
+    {
+      "serverName": "claude.ai HubSpot"
+    },
+    {
+      "serverName": "claude.ai Cloudflare Developer Platform"
+    },
+    {
+      "serverName": "claude.ai Zapier"
+    },
+    {
+      "serverName": "claude.ai Canva"
+    },
+    {
+      "serverName": "claude.ai You.com"
+    },
+    {
+      "serverName": "claude.ai Strava"
+    },
+    {
+      "serverName": "claude.ai Figma"
+    },
+    {
+      "serverName": "claude.ai Webflow"
+    },
+    {
+      "serverName": "claude.ai Jam"
+    },
+    {
+      "serverName": "claude.ai Spotify"
+    },
+    {
+      "serverName": "claude.ai Context7"
+    },
+    {
+      "serverName": "claude.ai Airtable"
+    },
+    {
+      "serverName": "claude.ai Slack"
+    },
+    {
+      "serverName": "claude.ai Candid"
+    },
+    {
+      "serverName": "claude.ai Gmail"
+    },
+    {
+      "serverName": "claude.ai Google Drive"
+    },
+    {
+      "serverName": "claude.ai Google Calendar"
+    },
+    {
+      "serverName": "claude.ai Notion"
+    }
+  ]
 }

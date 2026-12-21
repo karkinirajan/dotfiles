@@ -1,0 +1,29 @@
+{
+  "gateway": {
+    "mode": "local",
+    "bind": "loopback",
+    "port": 18789,
+    "auth": { "mode": "token", "token": "${OPENCLAW_GATEWAY_TOKEN}" }
+  },
+  "discovery": { "mdns": { "mode": "off" } },
+  "session": { "dmScope": "per-channel-peer" },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "openrouter/~z-ai/glm-latest:free",
+        "fallbacks": ["openrouter/openrouter/free"]
+      },
+      "utilityModel": "openrouter/~z-ai/glm-latest:free",
+      "imageModel": {
+        "primary": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+        "fallbacks": ["openrouter/google/gemma-4-31b-it:free"]
+      },
+      "sandbox": { "mode": "non-main" }
+    }
+  },
+  "tools": {
+    "exec": { "mode": "ask" },
+    "elevated": { "enabled": false },
+    "fs": { "workspaceOnly": true }
+  }
+}

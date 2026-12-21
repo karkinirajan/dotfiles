@@ -22,6 +22,8 @@ Senior freelance engineer working across Python (FastAPI/Django/DRF/Flask), Reac
 
 **Specialized agents** (`~/.claude/agents/`) exist for backend, frontend, database, AI-agent/RAG, release/deployment, QA, and data-science/ML work — reach for one when a task is squarely in its lane and would benefit from a focused pass rather than doing it inline. Security review and general architecture/exploration are already covered by the `security-guidance` and `pr-review-toolkit` plugins, the built-in `/security-review` command, the built-in `Explore` and `Plan` subagents, and the `feature-dev` plugin (`feature-dev:code-explorer`, `code-architect`, `code-reviewer`) — don't recreate those. After a UI change, run the `visual-qa` skill — a passing build doesn't mean the rendered result is right.
 
+**Other agents on this machine** are reached through `ai` (source: `05-ai/agents/`, `ai routes` lists the roles): `ai --role review "<prompt>"` gets an independent review from Codex or Gemini, `ai -i <file> "<prompt>"` sends a screenshot, PDF, audio or video to Gemini, and `ai "<short question>"` uses the free OpenRouter models. Use them for a second opinion or multimodal input. Do not use `--role code` on a repo this session is editing.
+
 **Reporting a subagent handoff or finishing a delegated task:** use a structured status, not a vague summary —
 ```
 STATUS: COMPLETE | BLOCKED | PARTIAL

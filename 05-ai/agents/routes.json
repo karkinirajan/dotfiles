@@ -1,0 +1,80 @@
+{
+  "about": "Routing table for the ai command (05-ai/agents/ai.mjs). A role is a kind of task. Its route lists the agents to try in order; the next one runs only when the previous one exits with an error. mode: read = no edits, write = may edit the workspace. effort (claude and codex) sets the reasoning effort. connectors: false starts claude without the account connectors. Model names are what each CLI accepts; run `ai doctor` to check them against the live lists.",
+  "default_role": "code",
+  "roles": {
+    "plan": {
+      "why": "Design and trade-off work. Strongest reasoning first, read-only.",
+      "route": [
+        { "agent": "claude", "model": "opus", "mode": "read" },
+        { "agent": "agy", "model": "gemini-4-neon-high", "mode": "read" },
+        { "agent": "codex", "model": "gpt-6.3-astra", "effort": "high", "mode": "read" },
+        { "agent": "hermes", "model": "~z-ai/glm-latest:free" }
+      ]
+    },
+    "code": {
+      "why": "Implementation, fixes and tests. Codex edits the workspace; Claude and Gemini are the fallbacks.",
+      "route": [
+        { "agent": "codex", "mode": "write" },
+        { "agent": "claude", "model": "sonnet", "mode": "write" },
+        { "agent": "agy", "model": "gemini-4-neon-medium", "mode": "write" },
+        { "agent": "hermes", "model": "~z-ai/glm-latest:free" }
+      ]
+    },
+    "ladder": {
+      "why": "Work a command can judge. Opus at low effort first; a failed check moves to high effort, then to Codex. Chosen only with --role, and needs --check.",
+      "needsCheck": true,
+      "route": [
+        { "agent": "claude", "model": "opus", "effort": "low", "connectors": false, "mode": "write" },
+        { "agent": "claude", "model": "opus", "effort": "high", "connectors": false, "mode": "write" },
+        { "agent": "codex", "model": "gpt-6.3-astra", "effort": "high", "mode": "write" }
+      ]
+    },
+    "review": {
+      "why": "Review. Claude first, then Codex and Gemini as independent second opinions from other model families.",
+      "route": [
+        { "agent": "claude", "model": "opus", "mode": "read" },
+        { "agent": "codex", "model": "gpt-6.3-astra", "effort": "high", "mode": "read" },
+        { "agent": "agy", "model": "gemini-4-neon-high", "mode": "read" }
+      ]
+    },
+    "vision": {
+      "why": "Screenshots, diagrams, PDFs, audio and video. Gemini reads all of them; Claude and Codex read images.",
+      "route": [
+        { "agent": "agy", "model": "gemini-4-neon-medium", "mode": "read" },
+        { "agent": "claude", "model": "sonnet", "mode": "read" },
+        { "agent": "codex", "mode": "read" }
+      ]
+    },
+    "long": {
+      "why": "Very large inputs. Gemini and the free GLM model both take about a million tokens.",
+      "route": [
+        { "agent": "agy", "model": "gemini-4-neon-medium", "mode": "read" },
+        { "agent": "hermes", "model": "~z-ai/glm-latest:free" }
+      ]
+    },
+    "quick": {
+      "why": "Short questions. Free models first, so subscription limits are kept for real work.",
+      "route": [
+        { "agent": "hermes", "model": "~z-ai/glm-latest:free" },
+        { "agent": "hermes", "model": "openrouter/free" },
+        { "agent": "agy", "model": "gemini-4-neon-low", "mode": "read" },
+        { "agent": "claude", "model": "haiku", "mode": "read" }
+      ]
+    },
+    "free": {
+      "why": "Free models only, whatever the task.",
+      "route": [
+        { "agent": "hermes", "model": "~z-ai/glm-latest:free" },
+        { "agent": "hermes", "model": "openrouter/free" }
+      ]
+    }
+  },
+  "rules": [
+    { "role": "vision", "media": true },
+    { "role": "review", "match": "\\b(review|audit|critique|pull request|diff)\\b" },
+    { "role": "plan", "match": "\\b(plan|design|architect(ure)?|strategy|trade-?offs?|rfc|roadmap|approach)\\b" },
+    { "role": "long", "match": "\\b(entire|whole|all of)\\b.{0,30}\\b(repo|repository|codebase|logs?)\\b" },
+    { "role": "code", "match": "\\b(implement|refactor|fix|bug|tests?|write|add|rename|migrate|debug|build|patch|deploy|update|edit|change|modify|create|remove|delete|rewrite|generate|install|configure|commit)\\b" },
+    { "role": "quick", "maxWords": 12 }
+  ]
+}

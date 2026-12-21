@@ -40,7 +40,27 @@ references/
 # file tracks them); the links here are per machine, not dotfiles content.
 05-ai/claude-code/skills/find-skills
 05-ai/claude-code/skills/humanizer
+05-ai/claude-code/skills/supabase
+05-ai/claude-code/skills/supabase-postgres-best-practices
+
+# Removed skills parked by the app: not content.
+05-ai/claude-code/skills/.trash/
+
+# Per-machine files for agents working in this repository, not part of the dotfiles.
+/AGENTS.md
+/GEMINI.md
+/.claude/
+/.gemini/
+/.mcp.json
+/opencode.json
 
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Secrets: a key file is never committed. /.env.example lists the names only.
+/.env
+/.env.*
+!/.env.example
+# One-time PKCE verifier written by 05-ai/agents/openrouter-oauth.mjs
+/.openrouter-pkce
